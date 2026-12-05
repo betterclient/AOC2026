@@ -3,6 +3,7 @@ import sensing::ask;
 import extensions;
 import cast;
 import looks::say;
+import "utils.sc"::*;
 
 on GreenFlag {
     auto input = split(ask("input? (replace newline with ';')"));
@@ -15,15 +16,6 @@ on GreenFlag {
     }, Part 2: ${
         sorted.reversed().take(3).multiply()
     }");
-}
-
-warp <T> List<T> List<T>.reversed() {
-    List<T> out = newList();
-    out.reserve(this.length());
-    repeat(this.length()) { index ->
-        out.add(this[this.length() - 1 - index]);
-    }
-    return out;
 }
 
 warp int List<int>.multiply() {
@@ -68,20 +60,4 @@ warp List<int> sortKeysBySeenAmount(List<int> keys) {
     }
 
     return seenKeys;
-}
-
-warp List<str> split(str input) {
-    List<str> out = newList();
-    return out if(input.isEmpty());
-
-    int start = 0;
-    repeat(input.length()) { i ->
-        if(input.charAt(i) === ';') {
-            out.add(input.substring(start, i));
-            start = i + 1;
-        }
-    }
-    out.add(input.substring(start, input.length()));
-
-    return out;
 }

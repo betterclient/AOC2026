@@ -2,6 +2,7 @@ import sensing::ask;
 import looks::say;
 import list::*;
 import extensions;
+import "utils.sc"::*;
 
 on GreenFlag {
     List<str> input = split(ask("input? (replace newline with ;)"));
@@ -83,28 +84,4 @@ warp int part2(List<List<bool>> grid) {
     }
 
     return out;
-}
-
-warp List<str> split(str input) {
-    List<str> out = newList();
-    return out if(input.isEmpty());
-
-    int start = 0;
-    repeat(input.length()) { i ->
-        if(input.charAt(i) === ';') {
-            out.add(input.substring(start, i));
-            start = i + 1;
-        }
-    }
-    out.add(input.substring(start, input.length()));
-
-    return out;
-}
-
-warp int min(int a, int b) {
-    return if (a < b) a else b;
-}
-
-warp int max(int a, int b) {
-    return if (a > b) a else b;
 }
